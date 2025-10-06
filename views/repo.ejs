@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Repo: <%= owner %>/<%= repo %> - Repo Blogger</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Repo: <a href="<%= repoUrl %>" target="_blank"><%= owner %>/<%= repo %></a></h1>
+    <p>Contents arranged by categories:</p>
+
+    <% Object.keys(categories).forEach(category => { %>
+      <% if (categories[category].length > 0) { %>
+        <h2><%= category %></h2>
+        <ul>
+          <% categories[category].forEach(item => { %>
+            <li>
+              <a href="https://github.com/<%= owner %>/<%= repo %>/blob/main/<%= item.path %>" target="_blank">
+                <%= item.path %>
+              </a>
+              (Size: <%= item.size %> bytes)
+            </li>
+          <% }); %>
+        </ul>
+      <% } %>
+    <% }); %>
+
+    <a href="/" class="back-btn">Back to Home</a>
+  </div>
+  <script src="/script.js"></script>
+</body>
+</html>
